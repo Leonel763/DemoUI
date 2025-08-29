@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semantic UI</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.css">
+    <style>
+        body {
+            background-color: #f5f5f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .ui.container {
+            padding: 2em 0;
+        }
+        .demo-section {
+            padding: 3em 0;
+            border-bottom: 1px solid #eee;
+        }
+        .feature-card {
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="ui fixed inverted menu">
+        <div class="ui container">
+            <a href="#" class="header item">
+                <i class="code icon"></i>
+                Demo UI
+            </a>
+            <a href="#inicio" class="active item">Inicio</a>
+            <div class="ui simple dropdown item">
+                Componentes <i class="dropdown icon"></i>
+                <div class="menu">
+                    <a class="item" href="#tarjetas">Tarjetas</a>
+                    <a class="item" href="#formulario">Formulario</a>
+                    <a class="item" href="#info">Información</a>
+                </div>
+            </div>
+            <a href="#contacto" class="item">Contacto</a>
+        </div>
+    </div>
+
+    <div id="inicio" class="ui vertical masthead center aligned segment" style="margin-top: 4em; padding: 5em 0; background: linear-gradient(135deg, #2185d0 0%, #1678c2 100%);">
+        <div class="ui text container">
+            <h1 class="ui inverted header"> 
+            </h1>
+            <h2>Semantic UI</h2>
+            <div class="ui huge primary button" id="startDemo">
+                Comenzar <i class="right arrow icon"></i>
+            </div>
+        </div>
+    </div>
+
+    <div id="tarjetas" class="demo-section">
+        <div class="ui container">
+            <h2 class="ui header">Componentes Principales</h2>
+            <div class="ui three column stackable grid">
+                <div class="column">
+                    <div class="ui raised link card feature-card" onclick="mostrarInfo('card')">
+                        <div class="content">
+                            <i class="huge blue sticky note icon"></i>
+                            <div class="header">Tarjetas</div>
+                            <div class="description">
+                                Muestra información en un contenedor estilizado.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="column">
+                    <div class="ui raised link card feature-card" onclick="mostrarInfo('form')">
+                        <div class="content">
+                            <i class="huge green edit icon"></i>
+                            <div class="header">Formularios</div>
+                            <div class="description">
+                                Recopila datos de los usuarios de forma elegante.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="column">
+                    <div class="ui raised link card feature-card" onclick="mostrarInfo('menu')">
+                        <div class="content">
+                            <i class="huge red bars icon"></i>
+                            <div class="header">Menús</div>
+                            <div class="description">
+                                Navegación intuitiva y responsiva.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="info-card" class="ui message hidden">
+                <i class="close icon" onclick="ocultarInfo()"></i>
+                <div class="header">Información sobre Tarjetas</div>
+                <p>Las tarjetas son contenedores versátiles para mostrar contenido relacionado.</p>
+     
+            </div>
+            <div id="info-form" class="ui message hidden">
+                <i class="close icon" onclick="ocultarInfo()"></i>
+                <div class="header">Información sobre Formularios</div>
+                <p>Los formularios permiten recopilar y validar datos del usuario.</p>
+        
+            </div>
+            <div id="info-menu" class="ui message hidden">
+                <i class="close icon" onclick="ocultarInfo()"></i>
+                <div class="header">Información sobre Menús</div>
+                <p>Los menús ofrecen navegación clara y accesible.</p>
+              
+            </div>
+        </div>
+    </div>
+
+    <div id="contacto" class="demo-section" style="background-color: #f9f9f9;">
+        <div class="ui text container">
+            <h2 class="ui header">Contáctanos</h2>
+            <form class="ui form">
+                <div class="two fields">
+                    <div class="field">
+                        <label>Nombre</label>
+                        <input type="text" name="nombre" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="field">
+                        <label>Email</label>
+                        <input type="email" name="email" placeholder="tu@email.com" required>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Asunto</label>
+                    <select class="ui dropdown" name="asunto" required>
+                        <option value="">Selecciona un asunto</option>
+                        <option value="consulta">Consulta</option>
+                        <option value="soporte">Soporte Técnico</option>
+                        <option value="cotizacion">Cotización</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Mensaje</label>
+                    <textarea name="mensaje" rows="4" required></textarea>
+                </div>
+                <div class="field">
+                    <div class="ui checkbox">
+                        <input type="checkbox" name="terminos" required>
+                        <label>Acepto los términos y condiciones</label>
+                    </div>
+                </div>
+                <button class="ui primary button" type="submit">
+                    <i class="paper plane icon"></i> Enviar Mensaje
+                </button>
+                <div class="ui success message hidden" id="mensaje-exito">
+                    <i class="close icon"></i>
+                    <div class="header">¡Mensaje enviado!</div>
+                    <p>Nos pondremos en contacto contigo pronto.</p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.js"></script>
+    <script src="js/script.js"></script>
+
